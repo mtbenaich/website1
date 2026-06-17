@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corner & Vine Market</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:     #1A3B2A;
+      --ivory:     #F7F0E3;
+      --gold:      #E8A020;
+      --terra:     #C4593A;
+      --sage:      #7A9E84;
+      --light-sage:#C8DCCC;
+      --dark:      #0E1F17;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--green);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      background: var(--green);
+      color: var(--gold);
+      padding: 10px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-inner span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      margin-right: 3rem;
+    }
+    .ticker-inner span::before {
+      content: '✦ ';
+      color: var(--terra);
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ivory);
+      border-bottom: 2px solid var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1;
+    }
+    .nav-logo em {
+      color: var(--terra);
+      font-style: italic;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--terra); }
+    .nav-cta {
+      background: var(--terra);
+      color: var(--ivory) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--green); color: var(--ivory) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 86vh;
+      overflow: hidden;
+    }
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem 5rem;
+      background: var(--ivory);
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 1.2rem;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--green);
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--terra);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #3a5a46;
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--green);
+      color: var(--ivory);
+      padding: 0.9rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--terra); }
+    .btn-outline {
+      border: 2px solid var(--green);
+      color: var(--green);
+      padding: 0.9rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: var(--green); color: var(--ivory); }
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      left: 5rem;
+      font-size: 0.8rem;
+      color: var(--sage);
+      font-style: italic;
+    }
+
+    .hero-visual {
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-illustration {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* SVG illustration fills right panel */
+    .market-svg-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+    }
+
+    /* ── DIVIDER ── */
+    .wave-divider { width: 100%; line-height: 0; }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ── SECTION LABEL (chalkboard eyebrow) ── */
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      background: var(--green);
+      padding: 0.25rem 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    /* ── WHAT'S IN SEASON ── */
+    .season-section {
+      background: var(--green);
+      color: var(--ivory);
+      padding: 5rem 5rem 4rem;
+    }
+    .season-header { margin-bottom: 3rem; }
+    .season-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ivory);
+    }
+    .season-title em { color: var(--gold); font-style: italic; }
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1.2rem;
+    }
+    .produce-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 1.4rem 1.2rem;
+      cursor: default;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .produce-card:hover {
+      background: rgba(232,160,32,0.18);
+      border-color: var(--gold);
+    }
+    .produce-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+    .produce-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+    .produce-origin { font-size: 0.78rem; color: var(--light-sage); }
+    .produce-price {
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    /* ── CATEGORIES ── */
+    .categories-section {
+      padding: 5rem 5rem;
+      background: var(--ivory);
+    }
+    .categories-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+    .cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .cat-title em { color: var(--terra); font-style: italic; }
+    .see-all {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terra);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--terra);
+      padding-bottom: 2px;
+    }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .cat-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      group: true;
+    }
+    .cat-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      transition: transform 0.35s ease;
+    }
+    .cat-card:hover .cat-bg { transform: scale(1.06); }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,30,18,0.75) 30%, transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+    .cat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ivory);
+      margin-bottom: 0.2rem;
+    }
+    .cat-count { font-size: 0.8rem; color: var(--light-sage); letter-spacing: 0.05em; }
+    .cat-card.featured { grid-row: span 2; }
+    .cat-card.featured .cat-bg { font-size: 8rem; }
+    .cat-card.featured .cat-name { font-size: 1.7rem; }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      background: var(--terra);
+      color: var(--ivory);
+      padding: 4rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .about-title em { font-style: italic; color: var(--gold); }
+    .about-body { font-size: 1rem; line-height: 1.8; opacity: 0.92; margin-bottom: 1.8rem; }
+    .about-stats { display: flex; gap: 2.5rem; margin-top: 2rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.78rem; color: rgba(247,240,227,0.75); margin-top: 0.2rem; letter-spacing: 0.05em; }
+    .about-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .about-tile {
+      background: rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      font-size: 2rem;
+      text-align: center;
+    }
+    .about-tile-label {
+      font-size: 0.75rem;
+      margin-top: 0.4rem;
+      opacity: 0.8;
+      letter-spacing: 0.06em;
+    }
+    .about-tile:first-child { grid-column: span 2; }
+
+    /* ── HOURS & VISIT ── */
+    .visit-section {
+      padding: 5rem 5rem;
+      background: var(--ivory);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .visit-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 900;
+      margin-bottom: 2rem;
+    }
+    .hours-table { width: 100%; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid var(--light-sage); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: 0.75rem 0; font-size: 0.95rem; }
+    .hours-table td:last-child { text-align: right; font-weight: 600; }
+    .hours-table .today td { color: var(--terra); font-weight: 600; }
+    .hours-table .closed td:last-child { color: #aaa; font-weight: 400; }
+    .map-placeholder {
+      background: var(--light-sage);
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-top: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::after {
+      content: '📍 123 Market Lane, Old Town';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--green);
+      color: var(--ivory);
+      font-size: 0.85rem;
+      padding: 0.6rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .newsletter {
+      background: var(--green);
+      padding: 2rem;
+      color: var(--ivory);
+      margin-top: 0;
+    }
+    .newsletter h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .newsletter p { font-size: 0.88rem; opacity: 0.8; margin-bottom: 1.2rem; }
+    .newsletter-form { display: flex; gap: 0; }
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      background: rgba(255,255,255,0.12);
+      color: var(--ivory);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.45); }
+    .newsletter-form button {
+      background: var(--gold);
+      color: var(--green);
+      border: none;
+      padding: 0.75rem 1.2rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .newsletter-form button:hover { background: var(--terra); color: var(--ivory); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(247,240,227,0.6);
+      padding: 3rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--ivory);
+    }
+    .footer-logo em { color: var(--terra); font-style: italic; }
+    footer p { font-size: 0.82rem; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      color: rgba(247,240,227,0.55);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-visual { height: 300px; }
+      .hero-text { padding: 3rem 2rem; }
+      .hero-badge { left: 2rem; }
+      .season-section { padding: 3rem 2rem; }
+      .categories-section { padding: 3rem 2rem; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .cat-card.featured { grid-row: auto; grid-column: span 2; }
+      .about-strip { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2rem; }
+      .visit-section { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2rem; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; align-items: flex-start; padding: 2rem; }
+    }
+    @media (max-width: 560px) {
+      .cat-grid { grid-template-columns: 1fr; }
+      .cat-card.featured { grid-column: auto; }
+      .about-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .about-visual { grid-template-columns: 1fr; }
+      .about-tile:first-child { grid-column: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-inner { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-label="Today's fresh picks">
+    <div class="ticker-inner">
+      <span>Heirloom Tomatoes</span>
+      <span>Fresh Basil</span>
+      <span>Local Honey</span>
+      <span>Artisan Sourdough</span>
+      <span>Stone Fruit</span>
+      <span>Farm Eggs</span>
+      <span>Aged Cheeses</span>
+      <span>Wild Mushrooms</span>
+      <span>Heritage Grains</span>
+      <span>Seasonal Berries</span>
+      <!-- duplicate for seamless loop -->
+      <span>Heirloom Tomatoes</span>
+      <span>Fresh Basil</span>
+      <span>Local Honey</span>
+      <span>Artisan Sourdough</span>
+      <span>Stone Fruit</span>
+      <span>Farm Eggs</span>
+      <span>Aged Cheeses</span>
+      <span>Wild Mushrooms</span>
+      <span>Heritage Grains</span>
+      <span>Seasonal Berries</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Corner <em>&</em> Vine</div>
+    <ul class="nav-links">
+      <li><a href="#season">In Season</a></li>
+      <li><a href="#categories">Shop</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+      <li><a href="#visit" class="nav-cta">Hours & Map</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Neighbourhood Market · Est. 2009</p>
+      <h1 class="hero-h1">
+        Good food,<br>
+        <em>grown with care.</em>
+      </h1>
+      <p class="hero-sub">
+        A small corner market rooted in the community — sourcing seasonal
+        produce, handmade goods, and honest staples from farmers within
+        100 miles of our door.
+      </p>
+      <div class="hero-actions">
+        <a href="#season" class="btn-primary">See What's Fresh</a>
+        <a href="#visit" class="btn-outline">Find Us</a>
+      </div>
+      <p class="hero-badge">Open Tuesday – Sunday, 8 am – 7 pm</p>
+    </div>
+
+    <div class="hero-visual">
+      <!-- Inline SVG market illustration -->
+      <div class="market-svg-wrap">
+        <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;" aria-hidden="true">
+          <!-- Stall awning -->
+          <rect x="40" y="80" width="340" height="18" rx="4" fill="#E8A020"/>
+          <polygon points="40,98 380,98 360,130 60,130" fill="#C4593A"/>
+          <!-- Stall frame -->
+          <rect x="60" y="130" width="300" height="200" rx="3" fill="#0E2B1C"/>
+          <rect x="60" y="130" width="300" height="200" rx="3" fill="none" stroke="#7A9E84" stroke-width="2"/>
+          <!-- Shelf -->
+          <rect x="75" y="230" width="270" height="8" rx="2" fill="#7A9E84"/>
+          <!-- Produce items top shelf -->
+          <!-- Tomatoes -->
+          <circle cx="110" cy="205" r="18" fill="#C4593A"/>
+          <circle cx="108" cy="204" r="16" fill="#d96040"/>
+          <line x1="110" y1="186" x2="110" y2="180" stroke="#7A9E84" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="138" cy="207" r="15" fill="#C4593A"/>
+          <line x1="138" y1="192" x2="138" y2="186" stroke="#7A9E84" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Lemon -->
+          <ellipse cx="178" cy="207" rx="14" ry="12" fill="#E8A020"/>
+          <ellipse cx="202" cy="209" rx="12" ry="11" fill="#f0b93a"/>
+          <!-- Cabbage -->
+          <circle cx="245" cy="205" r="18" fill="#5a8c5a"/>
+          <circle cx="245" cy="205" r="13" fill="#7ab87a"/>
+          <!-- Onions -->
+          <ellipse cx="285" cy="210" rx="11" ry="14" fill="#c8a0d0"/>
+          <ellipse cx="305" cy="210" rx="10" ry="13" fill="#b890c0"/>
+          <!-- Bottom shelf items -->
+          <!-- Bread loaf -->
+          <rect x="80" y="245" width="55" height="32" rx="18" fill="#c8904a"/>
+          <ellipse cx="107" cy="245" rx="27" ry="10" fill="#d4a060"/>
+          <!-- Jars -->
+          <rect x="150" y="245" width="24" height="30" rx="4" fill="#F7F0E3"/>
+          <rect x="152" y="248" width="20" height="10" rx="2" fill="#E8A020" opacity="0.7"/>
+          <rect x="180" y="247" width="24" height="30" rx="4" fill="#F7F0E3"/>
+          <rect x="182" y="250" width="20" height="8" rx="2" fill="#C4593A" opacity="0.7"/>
+          <!-- Herbs bunch -->
+          <line x1="228" y1="275" x2="228" y2="248" stroke="#5a8c5a" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="218" cy="250" rx="9" ry="6" fill="#7ab87a" transform="rotate(-20 218 250)"/>
+          <ellipse cx="230" cy="244" rx="9" ry="6" fill="#5a8c5a" transform="rotate(10 230 244)"/>
+          <ellipse cx="240" cy="252" rx="8" ry="6" fill="#7ab87a" transform="rotate(25 240 252)"/>
+          <!-- Basket of apples -->
+          <ellipse cx="295" cy="270" rx="25" ry="10" fill="#8B5A2B"/>
+          <rect x="270" y="260" width="50" height="14" rx="3" fill="#a06830"/>
+          <circle cx="285" cy="258" r="9" fill="#e05050"/>
+          <circle cx="298" cy="255" r="10" fill="#c83838"/>
+          <circle cx="312" cy="258" r="9" fill="#e05050"/>
+          <!-- Sign above stall -->
+          <rect x="100" y="40" width="220" height="42" rx="4" fill="#1A3B2A"/>
+          <text x="210" y="68" font-family="serif" font-size="20" font-weight="700" fill="#F7F0E3" text-anchor="middle">Corner &amp; Vine</text>
+          <!-- Hanging strings with lights -->
+          <path d="M60,130 Q120,110 180,125 Q240,140 300,120 Q340,108 380,130" fill="none" stroke="#7A9E84" stroke-width="1.5"/>
+          <circle cx="100" cy="118" r="4" fill="#E8A020"/>
+          <circle cx="150" cy="126" r="4" fill="#E8A020"/>
+          <circle cx="210" cy="130" r="4" fill="#E8A020"/>
+          <circle cx="265" cy="122" r="4" fill="#E8A020"/>
+          <circle cx="325" cy="112" r="4" fill="#E8A020"/>
+          <!-- Ground shadow -->
+          <ellipse cx="210" cy="330" rx="140" ry="10" fill="rgba(0,0,0,0.18)"/>
+          <!-- Counter / table front -->
+          <rect x="60" y="330" width="300" height="16" rx="2" fill="#7A9E84"/>
+          <rect x="65" y="346" width="8" height="50" rx="2" fill="#5a7a64"/>
+          <rect x="347" y="346" width="8" height="50" rx="2" fill="#5a7a64"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN SEASON -->
+  <section class="season-section" id="season">
+    <div class="season-header">
+      <span class="section-label">Right Now</span>
+      <h2 class="season-title">What's <em>in season</em></h2>
+    </div>
+    <div class="season-grid">
+      <div class="produce-card">
+        <span class="produce-icon">🍅</span>
+        <div class="produce-name">Heirloom Tomatoes</div>
+        <div class="produce-origin">Green Valley Farm</div>
+        <div class="produce-price">$3.50 / lb</div>
+      </div>
+      <div class="produce-card">
+        <span class="produce-icon">🌽</span>
+        <div class="produce-name">Sweet Corn</div>
+        <div class="produce-origin">Miller's Field</div>
+        <div class="produce-price">$0.75 / ear</div>
+      </div>
+      <div class="produce-card">
+        <span class="produce-icon">🫐</span>
+        <div class="produce-name">Wild Blueberries</div>
+        <div class="produce-origin">Hillside Patch</div>
+        <div class="produce-price">$6.00 / pint</div>
+      </div>
+      <div class="produce-card">
+        <span class="produce-icon">🍑</span>
+        <div class="produce-name">Yellow Peaches</div>
+        <div class="produce-origin">Orchard Road</div>
+        <div class="produce-price">$4.00 / lb</div>
+      </div>
+      <div class="produce-card">
+        <span class="produce-icon">🥒</span>
+        <div class="produce-name">Garden Cucumbers</div>
+        <div class="produce-origin">Sun & Soil Co.</div>
+        <div class="produce-price">$1.50 ea.</div>
+      </div>
+      <div class="produce-card">
+        <span class="produce-icon">🫑</span>
+        <div class="produce-name">Shishito Peppers</div>
+        <div class="produce-origin">Pepper Creek</div>
+        <div class="produce-price">$5.00 / bag</div>
+      </div>
+      <div class="produce-card">
+        <span class="produce-icon">🍋</span>
+        <div class="produce-name">Meyer Lemons</div>
+        <div class="produce-origin">Valley Citrus</div>
+        <div class="produce-price">$2.00 ea.</div>
+      </div>
+      <div class="produce-card">
+        <span class="produce-icon">🌿</span>
+        <div class="produce-name">Fresh Basil</div>
+        <div class="produce-origin">Rooftop Gardens</div>
+        <div class="produce-price">$2.50 / bunch</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section" id="categories">
+    <div class="categories-header">
+      <div>
+        <span class="section-label" style="color:var(--ivory);background:var(--terra)">Everything We Carry</span>
+        <h2 class="cat-title">Shop by <em>department</em></h2>
+      </div>
+      <a href="#" class="see-all">Browse All →</a>
+    </div>
+    <div class="cat-grid">
+      <!-- Featured -->
+      <div class="cat-card featured">
+        <div class="cat-bg" style="background:#d4ede0;">🥬</div>
+        <div class="cat-overlay">
+          <div class="cat-name">Fresh Produce</div>
+          <div class="cat-count">65+ seasonal varieties</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg" style="background:#f5e6d0;">🥖</div>
+        <div class="cat-overlay">
+          <div class="cat-name">Bakery & Bread</div>
+          <div class="cat-count">Baked daily</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg" style="background:#fff0d8;">🧀</div>
+        <div class="cat-overlay">
+          <div class="cat-name">Dairy & Cheese</div>
+          <div class="cat-count">30+ local varieties</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg" style="background:#f0ead8;">🫙</div>
+        <div class="cat-overlay">
+          <div class="cat-name">Pantry Staples</div>
+          <div class="cat-count">Oils, grains & more</div>
+        </div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-bg" style="background:#e8f4e8;">🌸</div>
+        <div class="cat-overlay">
+          <div class="cat-name">Cut Flowers</div>
+          <div class="cat-count">Fresh weekly bouquets</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip" id="about">
+    <div>
+      <span class="section-label" style="background:rgba(0,0,0,0.2);">Our Story</span>
+      <h2 class="about-title">Small market,<br><em>big roots.</em></h2>
+      <p class="about-body">
+        Corner & Vine started as a Saturday stall with three crates of tomatoes
+        and a borrowed folding table. Today we're a full neighborhood market,
+        but our promise is the same: know where your food comes from, know the
+        people who grew it, and bring you only what's worth buying.
+      </p>
+      <a href="#" class="btn-primary" style="background:var(--gold);color:var(--green);">Meet Our Farmers</a>
+      <div class="about-stats">
+        <div>
+          <div class="stat-num">42</div>
+          <div class="stat-label">local suppliers</div>
+        </div>
+        <div>
+          <div class="stat-num">100</div>
+          <div class="stat-label">mile sourcing radius</div>
+        </div>
+        <div>
+          <div class="stat-num">15</div>
+          <div class="stat-label">years in the community</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-tile">
+        🚜
+        <div class="about-tile-label">Farm Direct</div>
+      </div>
+      <div class="about-tile">
+        ♻️
+        <div class="about-tile-label">Zero Waste</div>
+      </div>
+      <div class="about-tile">
+        🌱
+        <div class="about-tile-label">Regenerative</div>
+      </div>
+      <div class="about-tile">
+        🤝
+        <div class="about-tile-label">Community First</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit-section" id="visit">
+    <div>
+      <span class="section-label">Plan Your Visit</span>
+      <h2 class="visit-title">Hours &<br>Location</h2>
+      <table class="hours-table">
+        <tbody>
+          <tr class="closed"><td>Monday</td><td>Closed</td></tr>
+          <tr><td>Tuesday</td><td>8 am – 7 pm</td></tr>
+          <tr><td>Wednesday</td><td>8 am – 7 pm</td></tr>
+          <tr class="today"><td>Thursday ← Today</td><td>8 am – 7 pm</td></tr>
+          <tr><td>Friday</td><td>8 am – 8 pm</td></tr>
+          <tr><td>Saturday</td><td>7 am – 8 pm</td></tr>
+          <tr><td>Sunday</td><td>9 am – 6 pm</td></tr>
+        </tbody>
+      </table>
+      <div class="map-placeholder">🗺️</div>
+    </div>
+    <div>
+      <span class="section-label">Stay in the Loop</span>
+      <h2 class="visit-title">Weekly specials,<br>no spam.</h2>
+      <p style="margin-bottom:1.5rem;line-height:1.7;color:#3a5a46;">
+        Get a short note each Thursday: what just came in, what's nearly gone,
+        and any events happening at the market.
+      </p>
+      <div class="newsletter">
+        <h3>Join the harvest list</h3>
+        <p>One email a week. Unsubscribe anytime.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" />
+          <button>Subscribe</button>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <p style="font-size:0.85rem;color:#3a5a46;line-height:1.7;">
+          📞 <strong>(555) 012-3456</strong><br>
+          📍 123 Market Lane, Old Town<br>
+          ✉️ hello@cornerandvine.com
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Corner <em>&</em> Vine</div>
+    <p>© 2024 Corner & Vine Market · All rights reserved</p>
+    <div class="footer-links">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Privacy</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
